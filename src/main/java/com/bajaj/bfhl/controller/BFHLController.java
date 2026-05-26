@@ -20,23 +20,30 @@ public class BFHLController {
     }
 
     @PostMapping
-    public ResponseEntity<BFHLResponseDTO> processRequest(@RequestBody(required = false) BFHLRequestDTO request) {
+    public ResponseEntity<BFHLResponseDTO> processRequest(
+            @RequestBody(required = false) BFHLRequestDTO request) {
+
         try {
-            BFHLResponseDTO result = bfhlService.processData(request);
-            return ResponseEntity.ok(result);
-        } catch (Exception e) {
-            BFHLResponseDTO errorResponse = new BFHLResponseDTO();
-            errorResponse.setIs_success(false);
-            errorResponse.setUser_id("pradarsh_kumar_mishra_15092003");
-            errorResponse.setEmail("pradarsh.kumar@xyz.com");
-            errorResponse.setRoll_number("21BCE10223");
-            errorResponse.setOdd_numbers(Collections.emptyList());
-            errorResponse.setEven_numbers(Collections.emptyList());
-            errorResponse.setAlphabets(Collections.emptyList());
-            errorResponse.setSpecial_characters(Collections.emptyList());
-            errorResponse.setSum("0");
-            errorResponse.setConcat_string("");
-            return ResponseEntity.ok(errorResponse);
+            return ResponseEntity.ok(bfhlService.processData(request));
+
+        } catch (Exception ex) {
+
+            BFHLResponseDTO response = new BFHLResponseDTO();
+
+            response.setIs_success(false);
+            response.setUser_id("pradarsh_kumar_mishra_15092003");
+            response.setEmail("pradarsh.kumar@xyz.com");
+            response.setRoll_number("21BCE10223");
+
+            response.setOdd_numbers(Collections.emptyList());
+            response.setEven_numbers(Collections.emptyList());
+            response.setAlphabets(Collections.emptyList());
+            response.setSpecial_characters(Collections.emptyList());
+
+            response.setSum("0");
+            response.setConcat_string("");
+
+            return ResponseEntity.ok(response);
         }
     }
 }
