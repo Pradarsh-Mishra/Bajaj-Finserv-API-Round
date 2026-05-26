@@ -15,8 +15,9 @@ public class BFHLServiceImpl implements BFHLService {
 
     @Override
     public BFHLResponseDTO processData(BFHLRequestDTO requestDTO) {
+
         BFHLResponseDTO response = new BFHLResponseDTO();
-        
+
         response.setUser_id("pradarsh_kumar_mishra_15092003");
         response.setEmail("pradarsh.kumar@xyz.com");
         response.setRoll_number("21BCE10223");
@@ -36,50 +37,59 @@ public class BFHLServiceImpl implements BFHLService {
         List<String> evenNumbers = new ArrayList<>();
         List<String> alphabets = new ArrayList<>();
         List<String> specialCharacters = new ArrayList<>();
-        BigInteger runningSum = BigInteger.ZERO;
-        StringBuilder alphabetBuilder = new StringBuilder();
 
-        for (String s : requestDTO.getData()) {
-            if (s == null) {
+        BigInteger sum = BigInteger.ZERO;
+
+        StringBuilder letters = new StringBuilder();
+
+        for (String item : requestDTO.getData()) {
+
+            if (item == null || item.trim().isEmpty()) {
                 continue;
             }
-            
-            for (int i = 0; i < s.length(); i++) {
-                char ch = s.charAt(i);
+
+            String value = item.trim();
+
+            for (char ch : value.toCharArray()) {
                 if (Character.isLetter(ch)) {
-                    alphabetBuilder.append(ch);
+                    letters.append(ch);
                 }
             }
 
-            String trimmed = s.trim();
-            if (trimmed.isEmpty()) {
-                continue;
-            }
+            if (value.matches("^[+-]?\\d+$")) {
 
-            if (isNumeric(trimmed)) {
-                BigInteger val = new BigInteger(trimmed);
-                if (val.mod(BigInteger.TWO).equals(BigInteger.ZERO)) {
-                    evenNumbers.add(trimmed);
+                BigInteger number = new BigInteger(value);
+
+                if (number.mod(BigInteger.TWO).equals(BigInteger.ZERO)) {
+                    evenNumbers.add(value);
                 } else {
-                    oddNumbers.add(trimmed);
+                    oddNumbers.add(value);
                 }
-                runningSum = runningSum.add(val);
-            } else if (isAlphabetic(trimmed)) {
-                alphabets.add(trimmed.toUpperCase());
-            } else if (isSpecialCharacter(trimmed)) {
-                specialCharacters.add(trimmed);
+
+                sum = sum.add(number);
+
+            } else if (value.matches("^[a-zA-Z]+$")) {
+
+                alphabets.add(value.toUpperCase());
+
+            } else if (value.matches("^[^a-zA-Z0-9]+$")) {
+
+                specialCharacters.add(value);
             }
         }
 
-        String combined = alphabetBuilder.toString();
-        String reversed = new StringBuilder(combined).reverse().toString();
-        StringBuilder alternatingCaps = new StringBuilder();
+        String reversed = letters.reverse().toString();
+
+        StringBuilder result = new StringBuilder();
+
         for (int i = 0; i < reversed.length(); i++) {
+
             char ch = reversed.charAt(i);
+
             if (i % 2 == 0) {
-                alternatingCaps.append(Character.toUpperCase(ch));
+                result.append(Character.toUpperCase(ch));
             } else {
-                alternatingCaps.append(Character.toLowerCase(ch));
+                result.append(Character.toLowerCase(ch));
             }
         }
 
@@ -88,21 +98,9 @@ public class BFHLServiceImpl implements BFHLService {
         response.setEven_numbers(evenNumbers);
         response.setAlphabets(alphabets);
         response.setSpecial_characters(specialCharacters);
-        response.setSum(runningSum.toString());
-        response.setConcat_string(alternatingCaps.toString());
+        response.setSum(sum.toString());
+        response.setConcat_string(result.toString());
 
         return response;
-    }
-
-    private boolean isNumeric(String s) {
-        return s.matches("^[+-]?\\d+$");
-    }
-
-    private boolean isAlphabetic(String s) {
-        return s.matches("^[a-zA-Z]+$");
-    }
-
-    private boolean isSpecialCharacter(String s) {
-        return s.matches("^[^a-zA-Z0-9]+$");
     }
 }
